@@ -36,7 +36,7 @@ update_solutions <- function(course_paths){
     dplyr::mutate(path = solutionspaths) |>
     tidyr::unnest(files) |>
     tidyr::unite("path", path, files, sep = "/") |>
-    dplyr::mutate(solutions = purrr::map(path, readr::read_csv, col_types = "ccdcccccdccdcccdd")) |>
+    dplyr::mutate(solutions = purrr::map(path, readr::read_csv, col_types = "ccdcccccdccdccccdd")) |>
     dplyr::select(-path) |>
     tidyr::unnest(solutions)
   
