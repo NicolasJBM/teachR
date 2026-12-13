@@ -46,9 +46,6 @@ develop_course <- shiny::shinyApp(
           shiny::span("Testing", title = "Create tests for formative or summative assessments from the question bank."),
           tabName = "testing", icon = shiny::icon("file-circle-question")
         ),
-        
-        shiny::tags$hr(),
-        
         shinydashboard::menuItem(
           shiny::span("Enrolling", title = "Create intakes, define their properties, and associate them with a tree, a path, as well as an encrypted list of students."),
           tabName = "enrolling", icon = shiny::icon("users")
@@ -128,14 +125,27 @@ develop_course <- shiny::shinyApp(
             side = "left", width = "100%",
             shiny::tabPanel(
               title = shiny::span(
-                shiny::icon("file-pen"), "Documents",
+                shiny::icon("comments"), "Discussion",
+                title = "Use AI to correct, support, challenge, extend, edit or proofread setences or paragraphs."
+              )
+            ),
+            shiny::tabPanel(
+              title = shiny::span(
+                shiny::icon("map"), "Theorization",
+                title = "Create a conceptual map for your definitions."
+              ),
+              pathR::design_map_ui("conceptmap")
+            ),
+            shiny::tabPanel(
+              title = shiny::span(
+                shiny::icon("file-pen"), "Edition",
                 title = "Write and edit a document in the main language."
               ),
               editR::edit_ui("editdocuments")
             ),
             shiny::tabPanel(
               title = shiny::span(
-                shiny::icon("language", "fa-solid"), "Translations",
+                shiny::icon("language", "fa-solid"), "Translation",
                 title = "Translate a document in different languages."
               ),
               editR::translate_ui("translation")
@@ -917,7 +927,9 @@ develop_course <- shiny::shinyApp(
     
 
     # Edit documents ###########################################################
-    
+
+    pathR::design_map_server("conceptmap", course_paths = course_paths)
+        
     editR::edit_server(
       "editdocuments", filtered = filtered_documents, course_data = course_data,
       tree = input$slcttree, tbltree = tbltree, course_paths = course_paths

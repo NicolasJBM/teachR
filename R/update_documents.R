@@ -38,7 +38,8 @@ update_documents <- function(course_paths){
       title = base::character(0),
       authors = base::character(0),
       type = base::character(0),
-      document = base::character(0)
+      document = base::character(0),
+      outcome = base::character(0)
     )
     documents$modified <- base::as.Date(documents$modified)
     base::save(documents, file = course_paths$databases$documents)
@@ -51,7 +52,7 @@ update_documents <- function(course_paths){
       item = base::character(0),
       code = base::character(0),
       type = base::character(0),
-      document = base::character(0),
+      outcome = base::character(0),
       language = base::character(0),
       modifications = base::numeric(0),
       proposition = base::character(0),
